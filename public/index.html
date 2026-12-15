@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astra 6.3 · Мультфильм из текста</title>
+    <style>
+      /*css*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="wordmark">
+          <svg width="35" height="35" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="6.3" stroke-linecap="round">
+              <path d="M20 4V36M4 20H36M8.7 8.7L31.3 31.3M31.3 8.7L8.7 31.3" />
+            </g></svg
+          >Astra <b>6.3</b>
+        </div>
+        <button id="help"><i data-lucide="circle-help"></i> Как это работает</button>
+      </nav>
+    </header>
+    <main>
+      <section class="editor">
+        <h1>Мультфильм из текста</h1>
+        <p class="lead">Опишите сюжет, и Astra соберёт ролик со звуком.</p>
+        <div class="modes">
+          <button id="local" aria-pressed="true"><i data-lucide="clapperboard"></i>Конструктор</button>
+          <button id="cloud" aria-pressed="false"><i data-lucide="sparkles"></i>Gemini Omni</button>
+        </div>
+        <div id="cloudSettings" hidden>
+          <p>
+            Произвольные сцены и персонажи. При запуске сюжет отправится в Google. Два платных запроса по 10
+            секунд.
+          </p>
+          <input
+            id="key"
+            type="password"
+            placeholder="Ключ Gemini API"
+            aria-label="Ключ Gemini API"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="row">
+          <label for="story">Сюжет</label
+          ><button id="clear" title="Очистить сюжет"><i data-lucide="trash-2"></i>Очистить</button>
+        </div>
+        <div class="field">
+          <textarea
+            id="story"
+            maxlength="1500"
+            placeholder="Кто ваш герой? Что с ним случилось и чем закончилась история?"
+          ></textarea>
+          <div class="row">
+            <button id="beatsButton">
+              <i data-lucide="list-video"></i><span id="summary"></span
+              ><i data-lucide="chevron-right"></i></button
+            ><span id="count"></span>
+          </div>
+        </div>
+        <div class="row exampleTitle"><strong>Примеры сюжетов</strong></div>
+        <div id="examples"></div>
+        <button class="primary" id="make"><i data-lucide="wand-sparkles"></i><span>Создать MP4</span></button>
+        <a id="download" class="primary" hidden download="Astra.mp4"
+          ><i data-lucide="download"></i>Скачать MP4</a
+        >
+        <div class="spec" id="format">
+          <span>9:16</span><span>720 × 1280</span><span>30 fps</span><span>20 сек</span>
+        </div>
+        <p id="error" role="alert"></p>
+      </section>
+      <section class="studio">
+        <div class="studioLabel"><i data-lucide="scan-eye"></i><span id="label">Предпросмотр</span></div>
+        <div class="stage">
+          <div id="screen">
+            <div id="empty" hidden>
+              <i data-lucide="clapperboard"></i><span>Здесь появится ваш ролик</span>
+            </div>
+            <canvas width="720" height="1280" id="frame" aria-label="Анимация"></canvas>
+            <video hidden id="movie" controls playsinline></video>
+            <button id="overlay" aria-label="Воспроизвести"><i data-lucide="play"></i></button>
+          </div>
+        </div>
+        <div id="controls">
+          <button id="play" aria-label="Пуск или пауза"><i data-lucide="play"></i></button>
+          <time id="elapsed">0:00</time
+          ><input type="range" min="0" max="599" value="0" id="seek" aria-label="Кадр" /><time>0:20</time>
+          <button id="sound" aria-label="Звук"><i data-lucide="volume-2"></i></button>
+        </div>
+        <p id="cloudNote" hidden>Ролик появится здесь после генерации</p>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <div class="row">
+        <h2 id="modalTitle"></h2>
+        <button id="close" aria-label="Закрыть"><i data-lucide="x"></i></button>
+      </div>
+      <div id="guide">
+        <h3>1. Выберите режим</h3>
+        <p>
+          Конструктор работает без сети. Он подбирает готовые движения и рисунки по словам. В Gemini Omni
+          можно описывать свои сцены. Нужен платный API Google. Ключ хранится только до закрытия страницы.
+        </p>
+        <h3>2. Опишите действия по порядку</h3>
+        <p>
+          В первом предложении назовите главного героя. Для передачи предмета укажите получателя. В локальном
+          режиме удобнее писать короткими фразами, до 18 действий. Нажмите на число сцен, чтобы проверить
+          разбор.
+        </p>
+        <div id="vocabulary"></div>
+        <h3>3. Создайте и скачайте MP4</h3>
+        <p>
+          Используйте актуальный Chrome или Edge с H.264. Во время экспорта оставьте страницу открытой. Ролик
+          длится 20 секунд и содержит звуковые эффекты без диктора.
+        </p>
+      </div>
+      <div id="list"></div>
+    </dialog>
+    <!--licenses-->
+    <script>
+      /*js*/
+    </script>
+  </body>
+</html>

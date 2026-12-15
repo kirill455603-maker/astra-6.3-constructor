@@ -1,0 +1,28 @@
+{
+  "name": "astra-6.3-constructor",
+  "version": "6.3.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "start": "npm run build && node serve.js",
+    "render": "node scripts/render.js",
+    "inspect": "node scripts/inspect.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kirill455603-maker/astra-6.3-constructor.git"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@mediabunny/aac-encoder": "^1.66.7",
+    "@napi-rs/canvas": "^1.2.1",
+    "lucide": "^1.92.0",
+    "mediabunny": "^1.66.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3"
+  }
+}
